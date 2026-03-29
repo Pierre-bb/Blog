@@ -17,6 +17,13 @@ function Post() {
     fetchPosts();
   }, []);
 
+  // Sort posts by content length for better masonry layout
+  const sortedPosts = [...posts].sort((a, b) => {
+    const lengthA = (a.title?.length || 0) + (a.content?.length || 0);
+    const lengthB = (b.title?.length || 0) + (b.content?.length || 0);
+    return lengthA - lengthB; // Short posts first
+  });
+
   const fetchPosts = async () => {
     try {
       const postsQuery = query(collection(db, 'posts'), orderBy('timestamp', 'desc'));
@@ -143,7 +150,7 @@ function Post() {
           </div>
         ) : (
           <div className="posts-grid">
-            {posts.map((post) => (
+            {sortedPosts.map((post) => (
               <div key={post.id} className="post-card">
                 <div className="post-header">
                   <span className={`post-category ${post.category}`}>

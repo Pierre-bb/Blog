@@ -5,6 +5,7 @@ import Topics from './Topics';
 import About from './About';
 import Post from './Post';
 import TopicDetail from './TopicDetail';
+import Gallery from './Gallery';
 import Loading from './Loading';
 import { LanguageToggle, translations } from './LanguageToggle';
 import ScrollToTop from './ScrollToTop';
@@ -110,6 +111,7 @@ function App() {
           <div className="nav-links">
             <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('home'); closeTopicDetail(); }}>{t.home}</a>
             <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('topics'); closeTopicDetail(); }}>{t.topics}</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('gallery'); closeTopicDetail(); }}>Gallery</a>
             <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('post'); closeTopicDetail(); }}>{t.share}</a>
             <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('about'); closeTopicDetail(); }}>{t.about}</a>
             <LanguageToggle />
@@ -130,12 +132,12 @@ function App() {
               <div className="hero-content">
                 <div className="hero-text">
                   <div className="hero-badge">
-                    <i className="fas fa-mountain-sun"></i> Philippines · Archipelagic soul
+                    <i className="fas fa-mountain-sun"></i> Philippines · Archipelagic Nation
                   </div>
-                  <h1>{t.heroTitle}</h1>
-                  <p>{t.heroDesc}</p>
+                  <h1>Protecting Our Environment, Securing Our Future</h1>
+                  <p>Exploring waste management, biodiversity conservation, and environmental health across the Philippines. From policy gaps to grassroots solutions—stories grounded in science and community action.</p>
                 </div>
-                <div className="hero-image" style={{ backgroundImage: "url('https://picsum.photos/id/29/620/440')" }}></div>
+                <div className="hero-image" style={{ backgroundImage: "url('https://static.wixstatic.com/media/c686153caaf18996b51eb64b3652ea67.jpg/v1/fill/w_999,h_667,al_c,q_85,enc_avif,quality_auto/c686153caaf18996b51eb64b3652ea67.jpg')" }}></div>
               </div>
             </div>
 
@@ -179,6 +181,7 @@ function App() {
         )}
 
         {currentPage === 'topics' && !detailTopic && <Topics onOpenModal={openModal} />}
+        {currentPage === 'gallery' && <Gallery />}
         {currentPage === 'post' && <Post />}
         {currentPage === 'about' && <About />}
 
@@ -207,7 +210,12 @@ function App() {
             <>
               <h2><i className="fas fa-tree"></i> {selectedTopic.articleContent.heading}</h2>
               <h3>{selectedTopic.articleContent.subhead}</h3>
-              <p className="modal-body">{selectedTopic.articleContent.body}</p>
+              {selectedTopic.articleContent.summary && (
+                <div className="modal-summary">
+                  <strong><i className="fas fa-file-alt"></i> Summary:</strong>
+                  <p>{selectedTopic.articleContent.summary}</p>
+                </div>
+              )}
               <div className="refs">
                 <strong><i className="fas fa-graduation-cap"></i> Academic references & sources:</strong>
                 <ul>
