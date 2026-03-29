@@ -1,0 +1,58 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This is a seed data mutation, only callable by an authenticated user and not exposed to public. It's used for populating example data.") {
+  user1: user_insert(data: {
+    id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+    displayName: "Alice Smith",
+    email: "alice.smith@example.com",
+    createdAt: "2023-01-01T12:00:00Z",
+    photoUrl: "https://example.com/alice.jpg"
+  })
+  user2: user_insert(data: {
+    id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+    displayName: "Bob Johnson",
+    email: "bob.johnson@example.com",
+    createdAt: "2023-01-02T13:00:00Z",
+    photoUrl: "https://example.com/bob.jpg"
+  })
+  tag1: tag_insert(data: {
+    id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+    name: "Work",
+    description: "Entries related to professional activities",
+    createdAt: "2023-01-01T12:05:00Z"
+  })
+  tag2: tag_insert(data: {
+    id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+    name: "Personal",
+    description: "Entries related to personal life and hobbies",
+    createdAt: "2023-01-01T12:06:00Z"
+  })
+  entry1: journalEntry_insert(data: {
+    id: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+    title: "Project Meeting Notes",
+    content: "Discussed project milestones and next steps. Alice led the discussion.",
+    entryDate: "2023-03-10",
+    createdAt: "2023-03-10T10:00:00Z",
+    updatedAt: "2023-03-10T10:00:00Z",
+    mood: "Productive",
+    userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+  })
+  entry2: journalEntry_insert(data: {
+    id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+    title: "Weekend Hike",
+    content: "Enjoyed a long hike in the mountains. Beautiful scenery!",
+    entryDate: "2023-03-11",
+    createdAt: "2023-03-11T15:00:00Z",
+    updatedAt: "2023-03-11T15:00:00Z",
+    mood: "Relaxed",
+    userId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22"
+  })
+  entryTag1: entryTag_insert(data: {
+    journalEntryId: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+    tagId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+    createdAt: "2023-03-10T10:01:00Z"
+  })
+  entryTag2: entryTag_insert(data: {
+    journalEntryId: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+    tagId: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+    createdAt: "2023-03-11T15:01:00Z"
+  })
+}

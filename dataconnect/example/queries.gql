@@ -1,0 +1,60 @@
+query ListAllJournalEntries @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  journalEntries {
+    id
+    title
+    entryDate
+    mood
+    createdAt
+    user {
+      id
+      displayName
+    }
+    tags_via_EntryTag {
+      id
+      name
+    }
+  }
+}
+
+mutation CreateJournalEntry($title: String!, $content: String!, $entryDate: Date!, $mood: String) @auth(level: USER) {
+  journalEntry_insert(data: {
+    title: $title,
+    content: $content,
+    entryDate: $entryDate,
+    mood: $mood,
+    createdAt_expr: "request.time",
+    updatedAt_expr: "request.time",
+    userId_expr: "auth.uid"
+  })
+}
+
+query GetJournalEntryById($id: UUID!) @auth(level: USER) {
+  journalEntry(id: $id, where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    title
+    content
+    entryDate
+    mood
+    createdAt
+    updatedAt
+    user {
+      displayName
+      email
+    }
+    tags_via_EntryTag {
+      id
+      name
+      description
+    }
+  }
+}
+
+mutation UpdateJournalEntry($id: UUID!, $title: String, $content: String, $entryDate: Date, $mood: String) @auth(level: USER) {
+  journalEntry_update(key: {id: $id}, data: {
+    title: $title,
+    content: $content,
+    entryDate: $entryDate,
+    mood: $mood,
+    updatedAt_expr: "request.time"
+  }, where: {userId: {eq_expr: "auth.uid"}})
+}

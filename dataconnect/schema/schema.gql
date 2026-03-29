@@ -1,0 +1,28 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+}
+
+type JournalEntry @table {
+  title: String!
+  content: String!
+  entryDate: Date!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  mood: String
+  user: User
+}
+
+type Tag @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type EntryTag @table(key: ["journalEntry", "tag"]) {
+  journalEntry: JournalEntry!
+  tag: Tag!
+  createdAt: Timestamp!
+}

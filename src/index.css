@@ -1,0 +1,36 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fefaf2;
+  font-family: 'Inter', sans-serif;
+  color: #2d3e2a;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root {
+  --sage: #9bbf8f;
+  --forest: #2d6a4f;
+  --deep-forest: #1b4d3e;
+  --beige: #f1ede4;
+  --cream: #fffbf5;
+  --stone: #6c7a5d;
+  --white: #ffffff;
+  --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 20px 35px -10px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 28px 38px -14px rgba(0, 0, 0, 0.15);
+  --radius-card: 28px;
+  --radius-element: 60px;
+  --transition-smooth: all 0.4s cubic-bezier(0.2, 0.95, 0.4, 1);
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
